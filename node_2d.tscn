@@ -1,0 +1,108 @@
+[gd_scene load_steps=10 format=3 uid="uid://d17kuy5xfs8ip"]
+
+[ext_resource type="Script" uid="uid://dnfudeeavcvry" path="res://player.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://yj64wvetyubq" path="res://coin.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://bel7v8ysiks4d" path="res://label.gd" id="3_epypp"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0e48y"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(64, 64)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wtcfe"]
+size = Vector2(100, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(1000, 50)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_epypp"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wtcfe"]
+radius = 16.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(600, 300)
+script = ExtResource("1_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = SubResource("PlaceholderTexture2D_0e48y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(-1, -2)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(593, 550)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+texture = SubResource("PlaceholderTexture2D_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Coin" type="Area2D" parent="."]
+position = Vector2(400, 400)
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin"]
+texture = SubResource("PlaceholderTexture2D_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin"]
+shape = SubResource("CircleShape2D_wtcfe")
+
+[node name="Coin2" type="Area2D" parent="."]
+position = Vector2(600, 400)
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin2"]
+texture = SubResource("PlaceholderTexture2D_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin2"]
+shape = SubResource("CircleShape2D_wtcfe")
+
+[node name="Coin3" type="Area2D" parent="."]
+position = Vector2(800, 400)
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin3"]
+texture = SubResource("PlaceholderTexture2D_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin3"]
+shape = SubResource("CircleShape2D_wtcfe")
+
+[node name="Coin4" type="Area2D" parent="."]
+position = Vector2(500, 300)
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin4"]
+texture = SubResource("PlaceholderTexture2D_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin4"]
+shape = SubResource("CircleShape2D_wtcfe")
+
+[node name="Coin5" type="Area2D" parent="."]
+position = Vector2(700, 350)
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coin5"]
+texture = SubResource("PlaceholderTexture2D_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin5"]
+shape = SubResource("CircleShape2D_wtcfe")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+custom_minimum_size = Vector2(20, 20)
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Skor: 0"
+script = ExtResource("3_epypp")
